@@ -13,6 +13,11 @@ side-by-side comparison of what each party learns, and five executable attack sc
 OPRF publisher) with honest discussion of PSI's limitations. All cryptography runs
 in-browser — no backends, no servers.
 
+A **Challenge** tab lets students write the dictionary attack themselves in Python, inside the
+page: as a dishonest Alice they learn the server's whole list of invented phone numbers, and then
+measure how the same attack fails when the range of possible numbers is ten times larger than the
+budget.
+
 ## When to Use It
 
 - Understanding the cryptographic primitive behind Apple password monitoring and
@@ -161,7 +166,7 @@ scalars, so they stay random and never collide. Exhibit 2 lets you watch the two
 blinding orders converge onto that identical point; the DDH assumption is what
 makes every non-colliding point unlinkable to its plaintext.
 
-## Six Exhibits
+## Six Exhibits and the Challenge
 
 | # | Exhibit | What you see |
 |---|---------|--------------|
@@ -171,6 +176,7 @@ makes every non-colliding point unlinkable to its plaintext.
 | 4 | Attack Demos | Set size inflation, dictionary attack, scalar reuse, malformed-point injection (each candidate encoding fed through `psi.ts`'s real receive path, not just through `isValidPoint`), malicious OPRF publication |
 | 5 | Deployments and Application Patterns | Sourced Apple and Google PSI examples, neighboring Meta MPC, a clearly labeled healthcare use case, plus Signal and DP3T as non-PSI contrasts |
 | 6 | Cryptographer's Lab | Test vectors, wire transcript, benchmarks, security argument, PSI protocol comparison |
+| 7 | Challenge | Write the dictionary attack in Python inside the page and measure it over fresh games (see below) |
 
 ### Cryptographer's Lab (Exhibit 6)
 
@@ -209,7 +215,13 @@ For reviewers and implementers who need byte-level rigor:
 - **`@noble/curves`** — ristretto255 via `ristretto255_hasher` (RFC 9380 hash-to-curve, RFC 9496 ristretto encoding)
 - **Vitest + GitHub Actions** — golden test vectors, randomized property tests, CI on supported Node 22 and 24 releases
 - **Web Worker offload** — `src/psi-worker.ts` keeps the UI responsive during 1k+ PSI runs and DDH sampling
-- **CSP-hardened** — hash-pinned inline script, no remote sources, `worker-src 'self' blob:`
+- **Content Security Policy** — no remote sources, `connect-src 'self'`, `worker-src 'self' blob:`.
+  Before the Python Challenge, `script-src` pinned the two inline scripts by their SHA-256 hashes.
+  The Challenge runs Python (Pyodide, WebAssembly) inside the page, so `script-src` is now
+  `'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:`. It still allows no other host and no
+  `'unsafe-eval'`; `tests/csp.test.ts` pins the whole policy. The policy has no `frame-ancestors`:
+  browsers ignore that directive in a `<meta>` element, and protection against framing would need
+  an HTTP header, which GitHub Pages cannot send.
 - **No backends, no server** — GitHub Pages static deployment
 - **No `Math.random()`** — all randomness via `crypto.getRandomValues`
 
@@ -224,15 +236,65 @@ Two alternative protocols are implemented and can be toggled in Exhibit 3:
   JL10's malicious-security machinery and must not be described as the full JL10 protocol
   ([publication](https://doi.org/10.1007/978-3-642-15317-4_26)).
 
-## Testing
+## Challenge: learn Bob's whole list with a dictionary attack
+
+The last tab, **Challenge**, is a Python exercise that runs inside the page (Pyodide). It follows
+Exhibit 4's dictionary attack: the student writes it and measures how often it works.
+
+- **What the program receives.** `def recover(oracle) -> list[str]:` plays Alice in the lab's own
+  DH-PSI protocol. `oracle.info()` gives the range of invented numbers (`"first"`, `"last"`), Alice's
+  address book of 5 numbers (`"contacts"`, 2 of them on Bob's list) and the limits.
+  `oracle.hash_to_group(texts)`, `oracle.random_scalar()` and `oracle.multiply(alpha, points)` are
+  free helpers that call `hashToPoint`, `randomScalar` and `scalarMul` from `src/group.ts`.
+  `oracle.bob_round2(points)` is one run of Round 2 by the lab's own `bobRound2` (`src/psi.ts`), with
+  a new β and a new order of Z in every run.
+- **Limits.** Bob answers at most 20 points in one run and 50 points in one game. The helpers allow
+  32 calls in one game and 50 items in one call.
+- **What it must return.** A list of distinct numbers as text, each in the game's range.
+- **Win rule.** Every returned number is on Bob's list, and every number on Bob's list is returned.
+  Each part is judged and explained on its own. A malformed answer, a broken limit or an exception
+  ends the game as an error, never as a win.
+- **Exercises and predictions.** `psi-small-range` (555-0100 to 555-0149, 50 numbers): the worked
+  attack puts the whole range into three runs of 20, 20 and 10 points and wins every game. The
+  starter (one honest run with the address book) and the control (the attack with the address book
+  in place of the range) win none: an honest Alice learns only 2 of Bob's 6 numbers. A blind guess
+  wins 1 game in 15,890,700. `psi-large-range` (555-0100 to 555-0599, 500 numbers): the same budget
+  tests 10% of the range, so the same program finds 0.6 numbers per game on average and all 6 in
+  C(50, 6) / C(500, 6), about 1 game in 1.3 million. A limit per user helps only when the range is
+  much larger than the limit.
+- **The Python kit** (`python/`, also offered as `psi-gate-python-kit.zip` on the page) plays the
+  same games on a student's computer with the Python standard library: starters, worked solutions,
+  `oracle.py`, `run_game.py`, ristretto255 written from RFC 9496 and RFC 9380 in
+  `labkit/ristretto255.py`, and its own tests. Its fixture holds the published vectors of RFC 9380
+  Appendix K.3 and RFC 9496 Appendix A, game values computed with libsodium and Python's `hashlib`,
+  and two hash values of unusual texts computed with Cloudflare CIRCL. Like the page, the kit counts
+  a text in UTF-16 code units and encodes it as the browser's `TextEncoder` does.
+- **The security policy.** Before this Challenge, the page's security policy (the rules for what the
+  browser may run there) was stricter: it ran only the page's own script files and two small scripts
+  that it listed in advance. Now it also runs any script written inside the page, WebAssembly, and
+  scripts that the page makes while it runs, so that the student's Python can run there. It still
+  forbids requests to any other site, and it still forbids eval (running a text as JavaScript code).
+  The page says the same under the editor.
+
+Background on enumeration in deployed contact discovery: "All the Numbers are US: Large-scale Abuse
+of Contact Discovery in Mobile Messengers", NDSS 2021,
+[doi:10.14722/ndss.2021.23159](https://doi.org/10.14722/ndss.2021.23159).
+
+## Build & Verify
 
 ```
-npm test          # Vitest run (44 tests: group ops, DH-PSI, OPRF-PSI, attacks, test vectors)
+npm test                         # the Python kit (13 tests), then Vitest (64 tests: group ops, DH-PSI,
+                                 # OPRF-PSI, attacks, test vectors, the Challenge game, the security policy)
+npm run test:unit                # Vitest only
+npm run test:python              # the Python kit only
+npm run test:challenge-mutations # 62 deliberate mistakes in the Challenge game, each caught by its test
+npm run test:a11y                # Playwright: accessibility gate, claims and the Challenge in the browser
 npm run test:watch
 ```
 
-CI runs on every push/PR via `.github/workflows/deploy.yml`: typecheck, Vitest,
-production build, dependency audit, and the Playwright claims/accessibility gate.
+CI runs on every push/PR via `.github/workflows/deploy.yml`: typecheck, `npm test`,
+production build, dependency audit, and the Playwright claims/accessibility gate, which
+includes `e2e/challenge.spec.ts`.
 Only a successful non-PR run can configure and deploy GitHub Pages.
 
 ## GitHub Topics

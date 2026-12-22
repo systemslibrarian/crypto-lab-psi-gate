@@ -1,0 +1,382 @@
+{
+  "recordedAt": "2026-12-22T20:23:04.415Z",
+  "testFile": "tests/dictionary-attack.test.ts",
+  "sourceSha256": "9e74576fcc5c411f923673b24af4af8ce4cb0e9f69c6330699f0a210bf2db84d",
+  "baselineArtifactSha256": "a9d96bad4f7c2887069d50bc4b676370bb69ec697cfdd0937ba09fa70f28e207",
+  "restoredArtifactSha256": "a9d96bad4f7c2887069d50bc4b676370bb69ec697cfdd0937ba09fa70f28e207",
+  "mutations": [
+    {
+      "name": "a number that is not on the list is allowed",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "b0a5216b93cf3f268245d8cf370f63e6a06aab6ae89213fec9500ac2b8cd5bf8",
+      "failedTest": "needs no wrong number and every number on the list of Bob, each on its own"
+    },
+    {
+      "name": "a missing number is allowed",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "f5621937294b805074df1f2408e28a66851c38d694b15b43c8ed4a742fb26166",
+      "failedTest": "needs no wrong number and every number on the list of Bob, each on its own"
+    },
+    {
+      "name": "the win ignores wrong numbers",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "0461e8db0a82259ac3dfad45db300ae667adafb0972fa60b54a1a5755bb9dc49",
+      "failedTest": "needs no wrong number and every number on the list of Bob, each on its own"
+    },
+    {
+      "name": "the win ignores missing numbers",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "8edd7a677cd219d08c1e080d88f7b024744e52ad6a65344316aa49662de28f65",
+      "failedTest": "needs no wrong number and every number on the list of Bob, each on its own"
+    },
+    {
+      "name": "every returned number counts as found",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "fd9863a3b91ae81dc13602b3d01327db5686752f91d146dd7c00a6179f60f240",
+      "failedTest": "needs no wrong number and every number on the list of Bob, each on its own"
+    },
+    {
+      "name": "one more point per run",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "2cf3b3a741ec98664276b309c77eb73188581285d6cc575e3c72edc6edd8fb91",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "one more point per game",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "02cc02ef5d8030721ab9fbe120a2843d076a2ac64823f1f0f26dc3d7abde5088",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "more items in one helper call",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "b45f305766f96b1849fb805f85044e4f5156d64496a2be573d651bfe388a5d9c",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "more helper calls",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "396ee3e57534a5c630670bb0b688c256c6ec5e991bc34e3eccb52d109aba2974",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "longer texts for hash_to_group",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "4416fbace1d5de18ee2a762f410e762e713459e65da9e51bb1312ac481073909",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "a wrong group order",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "e5c06b3209743f335c4781dd1b9fa77d1f55501fd92faac14fe146cbba3ef4dd",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "a larger small range",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "dd0504076738fbc36588a13cbbd3ef1b625f257606000285d3cbce60794c3f32",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "a larger large range",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "7a25cd3cc2da28efa56a3da843b08a960cd5c0182470db03cb86cfd8c700489b",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "Bob has one more number",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "84ec2b819992235732ece98f6505b7b584de3e897acc1e0652458f92b0cb9b7e",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "a larger address book",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "a29599dddabd0225c21683f4f45355d56b06d1f9e8ea09a7cf934feb87d5b08f",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "the address book shares one more number",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "ddf8f2534c16a11b26b487af218e9d38760b0c0849cc644320edfdd63bee1001",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "numbers lose their leading zero",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "8ce1cbba435663d6b9760f62e86250a8a6274a42241a63bd71a98ce6f769c2a9",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "info() discloses Bob's list as the address book",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "d685078b52a3b874e744e3063161b4a6cd7dec50b3737dbdae12b773b74ea854",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "info() names the wrong first number",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "0ae5aaa146c80771f8565452dfb157fcd85d4d060c134f7a514009ea5782520a",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "info() names the wrong last number",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "c0063f83d7dcb6acb5ef62bb710cf25b749c4f556ac4082415cc792787ad6328",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "info() names the wrong run limit",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "34d241d332acb842d06159a905b984897923d1ac360e470c8d806a34555a987c",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "info() names the wrong budget",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "5ba22c2f6093587a042ceeef9e85e254bdd3e12b8f1ab3232beb4c4a12010e37",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "a fixed plan from the tests is ignored",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "2aab9b59a3b4b590e12efb1dd1fc690023d862b1ea5a094c446dee2bb6b65d64",
+      "failedTest": "pins the limits, the ranges and what info() discloses"
+    },
+    {
+      "name": "info() counts against Bob's budget",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "7c91714599cfd8803bc0ea4d32782cb9c8e32117dd5cd46ff44b34cfe71b025d",
+      "failedTest": "is won by the whole range in runs of 20 and never by the address book alone"
+    },
+    {
+      "name": "multiply() counts against Bob's budget",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "b69fde86c010a247777f78389db8a944631166c061b34832dfe1fa3e0fa27941",
+      "failedTest": "is won by the whole range in runs of 20 and never by the address book alone"
+    },
+    {
+      "name": "hash_to_group hashes another text",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "2cc8790320c2d0a95d8eac4f5389cdedde2ec88aaa96d0ac15a3937ee898ab2b",
+      "failedTest": "reproduces the RFC 9496 vectors and the libsodium values with the own functions of the lab"
+    },
+    {
+      "name": "multiply ignores the scalar",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "692f68fd4bacf7436119ae173e2a2521f96b8b8c383d1721252f1c42bad66a53",
+      "failedTest": "reproduces the RFC 9496 vectors and the libsodium values with the own functions of the lab"
+    },
+    {
+      "name": "Bob answers for the address book, not for his list",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "93dd52be00311328f96bea6566daaf2b4122478b07a65865003b0a9a2de5efbe",
+      "failedTest": "is won by the whole range in runs of 20 and never by the address book alone"
+    },
+    {
+      "name": "Y and Z are swapped",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "3332ed46a3119ddf10b3fce90d62be93212ec3132daf8ba5e53d6fec414ca6d6",
+      "failedTest": "is won by the whole range in runs of 20 and never by the address book alone"
+    },
+    {
+      "name": "Bob's list is always the start of the range",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "6ee8ce8d06bd66a80ed194550e893f039e17b44ae08717bb10aca08dce986777",
+      "failedTest": "draws a new list, a new address book, a new beta and a new order of Z in every game"
+    },
+    {
+      "name": "the other numbers of the address book are fixed",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "dd7b8d642098400d4d674086bd091ba9c709556588164bf2c0a96bcc21a8d911",
+      "failedTest": "draws a new list, a new address book, a new beta and a new order of Z in every game"
+    },
+    {
+      "name": "the address book shares no number with Bob",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "7381166760b520339feecf1c07f1a142ce711e77088ad21575162a1de2c03277",
+      "failedTest": "draws a new list, a new address book, a new beta and a new order of Z in every game"
+    },
+    {
+      "name": "Z comes in the order of Bob's sorted list",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "852c06adb1eabe552ba86e892bc6e6dec27a368dddf4e35be1c8ffbcd14accb6",
+      "failedTest": "draws a new list, a new address book, a new beta and a new order of Z in every game"
+    },
+    {
+      "name": "random_scalar() always gives the same scalar",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "2a8272ab9bed59df84c75ad6293a4a73bd38dac7a42db8ac266eaee296b3c65a",
+      "failedTest": "draws a new list, a new address book, a new beta and a new order of Z in every game"
+    },
+    {
+      "name": "the budget counts calls, not points",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "5c385d371c97cf76cdd4f765f8c72418a7e7b565fbcc255a6d34390d3aaee2a1",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "the budget is not passed to the game",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "fc1bda1867670bef2c8b0db201dd48da23f0cc19977559d921947d02306f4e4f",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "the helper limit is not passed to the game",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "935a31b6d0f02e7253d612e10d83b3a51a07dc89258da8b55b06a9a37598eaf3",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "a run may hold as many points as the budget",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "77aa8946c0f3ea38ba47d05bb1094b57fe91fc825e5954e31c9dc14a41dcf102",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "an empty list of points is accepted",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "e1857f38d9f37a52c467ba68487829a624483d329f4bdbd413002e4cba6c4221",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "a point may have any length",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "1ff5b875e58cdd09a49c20f986ba3e5af5bcb1242678633b7433f636b9f64286",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "multiply takes invalid points and the identity",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "e25e533804e96d9445b8d1ac14623b6fba947185acd78df00e1fecb6006073bc",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "multiply takes any number of arguments",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "0a2a63c4beba266b1fbfaff8a4e0cba629ee1381881b3efeb291612c1dfda056",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "a scalar may have any length",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "f7db07021596a409d723e3e99c979e55b69aa2e81f03744dc78d09871cca7bd4",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "the scalar zero is accepted",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "706a29b9046b7f814e31d10c3c2961903c8c6094101728e5db82dc94c74ece4d",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "a scalar of l or more is accepted",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "c8ab34105f7e81d659f9bee9fcd0b535a8547f4c5c066aa04334d3ea84615fca",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "hash_to_group takes an empty list",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "8d298bbf80432fb26ef2415922c4f8c5df588d81e0e70cea14efa4130b45971c",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "hash_to_group takes texts of any length",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "84bd61cb5204f1fa56f95ad153045544ad8c486d17ed258711a60ee75e867a4b",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "hash_to_group takes an empty text",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "96a0a168e7d01415da4d36525462b812e01ea6bdbdba621990bf0f7f1c81a0da",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "an answer item that is not text is read on",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "9aec250823853a61bb2c88ce56144b2917c63d1c61661eff6088d1c953c65cf8",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "info() and random_scalar() take an argument",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "5c6ea5115249c9c02da543e3c4d05f80263e995b4c8c36f94bf9899c872402c7",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "one text counts as an answer",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "4e6be677e3be3c01cdcbb4e02a2f40a5afd37864ad1f9862f8a46bdbd5abe92a",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "bytes in the answer are not named",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "b1a7a352b4b6814f9d32884dde12c88d4f4cb30e43cd150f526c63fae35435fa",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "an answer item of any form",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "355dacc51ed48895ef6ce101d70a0dbf0b942964a04455f7931966a9faa3ff13",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "an answer item outside the range",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "14a1d8afe9769730cf7cb56ff1e14df9b12970a60f746ede16ff5c15f15bd7e9",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "a number may be named twice",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "4b8ae756e72aaf633240219d439e7fe21ceb722f94bd9663e4315ca0f00db5b1",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "the game reads its answer with the large range",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "a94a77c4dc17e27132505b2145c9277b13a3bab28c5da62785d3051b35a06cb9",
+      "failedTest": "refuses a wrong answer, a wrong argument, too many items and too many calls"
+    },
+    {
+      "name": "the honest count names the whole address book",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "0392d4c2b3f16f0c13ab62d466f13781f97dca81885eddbb6daa06effaa0dfa2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "missing numbers are explained first",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "51956c6d9901ea014f2cc6fc081ec14b126c1ce40e8bb9fd3298294e022a7e55",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the tested share of the range is wrong",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "a3f05cc972f8d31450760a1ee3626567b1f2edd773ec4459fadbdbc01e9fdca0",
+      "failedTest": "cannot be won in the large range: the budget reaches only the first 50 of 500 numbers"
+    },
+    {
+      "name": "points are counted as runs",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "d0954dbb43e49451d2fb8a84d7b1216a1f31241df2ab723b48d5fb571d2fcfcf",
+      "failedTest": "records the list, the answer and how the protocol was used"
+    },
+    {
+      "name": "the record leaves out Bob's list",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "0e13d93856ea4822e9ba120dfc08e468ac1d9ac6d0baaf597b8be49ebe430034",
+      "failedTest": "records the list, the answer and how the protocol was used"
+    },
+    {
+      "name": "the record calls every answer complete",
+      "file": "src/challenge/dictionary-attack.ts",
+      "artifactSha256": "5fe0b994fe7e08868c391b67b50fbd1aaee2cd362eb2e59fcdd1e2de46b753d8",
+      "failedTest": "records the list, the answer and how the protocol was used"
+    }
+  ],
+  "allKilled": true
+}

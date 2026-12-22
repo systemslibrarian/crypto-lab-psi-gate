@@ -214,13 +214,15 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-h2 {
+/* :where() keeps these rules at their old weight and lets them skip the Challenge panel,
+   which brings its own type scale. */
+h2:where(:not(#challenge *)) {
   font-size: clamp(1.1rem, 4vw, 1.3rem);
   margin-bottom: 0.75rem;
   color: var(--text);
 }
 
-h3 {
+h3:where(:not(#challenge *)) {
   margin: 1.25rem 0 0.5rem;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -228,7 +230,7 @@ h3 {
   font-size: 0.78rem;
 }
 
-p {
+p:where(:not(#challenge *)) {
   margin-bottom: 0.75rem;
   color: var(--text-muted);
   font-size: clamp(0.85rem, 2.5vw, 1rem);
@@ -371,7 +373,7 @@ textarea:focus {
 }
 
 /* ── Code ── */
-code, .mono { font-family: var(--mono); font-size: 0.82rem; }
+code:where(:not(#challenge *)), .mono { font-family: var(--mono); font-size: 0.82rem; }
 
 pre {
   background: var(--surface2);
@@ -1241,3 +1243,47 @@ footer {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+.challenge-callout, #challenge { --accent: var(--alice); }
+.cl-hero + .challenge-callout {
+  margin: -0.5rem 0 1.25rem;
+  background: color-mix(in srgb, var(--alice) 8%, var(--surface));
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--alice);
+  --student-accent-hover: var(--alice);
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface2);
+  --student-ok: var(--match);
+  --student-ok-bg: color-mix(in srgb, var(--match) 12%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warning);
+  --student-warning-bg: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  --student-alarm: var(--private);
+  --student-alarm-bg: color-mix(in srgb, var(--private) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: system-ui, -apple-system, sans-serif;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  /* Clears the sticky Crypto Lab bar when a #challenge or #share= link scrolls here. */
+  scroll-margin-top: 5rem;
+}
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }

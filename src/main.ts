@@ -23,6 +23,7 @@ import {
 import { runOPRFPSI } from './oprf-psi.js';
 import { callWorker, workerSupported } from './worker-client.js';
 import { uniqueElements } from './set-utils.js';
+import { mountPsiGateChallenge } from './student-challenge.js';
 
 // ---------------------------------------------------------------------------
 // Utilities
@@ -38,32 +39,71 @@ function truncateHex(h: string, n = 16): string {
 // Tab routing (ARIA-compliant with keyboard navigation)
 // ---------------------------------------------------------------------------
 
-function initTabs(): void {
+/** Links that open the Challenge tab. The last two are names used by earlier Challenge links. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+const isChallengeHash = (hash: string): boolean => CHALLENGE_HASHES.includes(hash) || hash.startsWith('#share=');
+let challengeMounted = false;
+
+/** The Challenge is drawn once, the first time its tab opens, and never again, so a program survives a change of tab. */
+function mountChallengeOnce(): void {
+  const challenge = document.getElementById('challenge');
+  if (challengeMounted || !challenge) return;
+  challengeMounted = true;
+  mountPsiGateChallenge(challenge);
+}
+
+function activateTab(tab: HTMLButtonElement, focus = true): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+  tabs.forEach((t) => {
+    t.setAttribute('aria-selected', 'false');
+    t.setAttribute('tabindex', '-1');
+  });
+  panels.forEach((p) => p.classList.remove('active'));
+  tab.setAttribute('aria-selected', 'true');
+  tab.setAttribute('tabindex', '0');
+  if (focus) tab.focus();
+  const controls = tab.getAttribute('aria-controls');
+  if (controls) document.getElementById(controls)?.classList.add('active');
+  if (tab.id === 'tab-challenge') mountChallengeOnce();
+}
 
-  function activateTab(tab: HTMLButtonElement): void {
-    tabs.forEach((t) => {
-      t.setAttribute('aria-selected', 'false');
-      t.setAttribute('tabindex', '-1');
-    });
-    panels.forEach((p) => p.classList.remove('active'));
-    tab.setAttribute('aria-selected', 'true');
-    tab.setAttribute('tabindex', '0');
-    tab.focus();
-    const controls = tab.getAttribute('aria-controls');
-    if (controls) document.getElementById(controls)?.classList.add('active');
+/** Opening the Challenge tab by hand puts #challenge in the address; another tab takes it out. */
+function chooseTab(tab: HTMLButtonElement): void {
+  const plain = `${location.pathname}${location.search}`;
+  if (tab.id === 'tab-challenge') {
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${plain}#challenge`);
+  } else if (isChallengeHash(location.hash)) {
+    history.replaceState(null, '', plain);
   }
+  activateTab(tab);
+}
+
+/** #challenge, the two earlier names and #share= links open the Challenge tab, at load and later. */
+function openChallengeFromHash(): void {
+  const hash = location.hash;
+  if (!isChallengeHash(hash)) return;
+  if (!hash.startsWith('#share=') && hash !== '#challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  }
+  const tab = document.getElementById('tab-challenge') as HTMLButtonElement | null;
+  if (!tab) return;
+  activateTab(tab, false);
+  window.requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+}
+
+function initTabs(): void {
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
 
   tabs.forEach((btn, i) => {
-    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('click', () => chooseTab(btn));
     btn.addEventListener('keydown', (e: KeyboardEvent) => {
       let next = -1;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
       else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
       else if (e.key === 'Home') next = 0;
       else if (e.key === 'End') next = tabs.length - 1;
-      if (next !== -1) { e.preventDefault(); activateTab(tabs[next]!); }
+      if (next !== -1) { e.preventDefault(); chooseTab(tabs[next]!); }
     });
   });
 }
@@ -1602,6 +1642,9 @@ appEl.innerHTML = `
     </p>
   </aside>
 </header>
+<aside class="challenge-callout" aria-label="Student challenge">
+  <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+</aside>
 
 <div role="tablist" aria-label="Demo exhibits">
   <button type="button" id="tab-1" role="tab" aria-selected="true"  aria-controls="exhibit-1" tabindex="0"  class="tab-btn active">1. Contact Discovery</button>
@@ -1610,6 +1653,7 @@ appEl.innerHTML = `
   <button type="button" id="tab-4" role="tab" aria-selected="false" aria-controls="exhibit-4" tabindex="-1" class="tab-btn">4. Attacks</button>
   <button type="button" id="tab-5" role="tab" aria-selected="false" aria-controls="exhibit-5" tabindex="-1" class="tab-btn">5. Real-World</button>
   <button type="button" id="tab-6" role="tab" aria-selected="false" aria-controls="exhibit-6" tabindex="-1" class="tab-btn">6. Cryptographer's Lab</button>
+  <button type="button" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" tabindex="-1" class="tab-btn">Challenge</button>
 </div>
 
 <main id="main-content">
@@ -2013,6 +2057,11 @@ crypto-lab-ot-gate           — oblivious transfer (used in OPRF-PSI)</pre>
     </table>
   </div>
 </section>
+
+<!-- ── Challenge ── -->
+<section id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" class="challenge-shell">
+  <div id="challenge"></div>
+</section>
 </main>
 
 <footer>
@@ -2037,6 +2086,8 @@ initExhibit3();
 initExhibit4();
 initExhibit5();
 initExhibit6();
+openChallengeFromHash();
+window.addEventListener('hashchange', openChallengeFromHash);
 
 // Scalar-btn: reveal on click via event delegation.
 // Keyboard activation (Space/Enter) on a <button> fires a click event, so no

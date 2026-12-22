@@ -253,6 +253,8 @@ Only a successful non-PR run can configure and deploy GitHub Pages.
 
 - **ristretto255 specification.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). The group and encoding reference for the PSI implementation.
 - **Hash-to-curve specification.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The published hash-to-curve construction and encoding reference.
+- **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-2 functions underlying the hash-to-group component. RFC 9380 and RFC 9496 separately specify the group mapping and encoding; a hash-function standard alone is not a complete PSI protocol.
+- **Standardized OPRF comparison.** A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, RFC Editor, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497). The standardized prime-order-group OPRF construction is a follow-on comparison for this lab’s simplified exponentiation OPRF-PSI exhibit. The simplified protocol here is not an RFC 9497 conformance implementation or a complete production PSI service.
 
 <!-- END GENERATED FURTHER READING -->
 

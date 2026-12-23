@@ -44,7 +44,7 @@
     "doi": "10.1007/978-3-642-19379-8_10",
     "catalogId": "EP2010-0220",
     "checkedUtc": "2026-12-23",
-    "note": "A private set intersection protocol built to hide the size of a set: the kind of protocol Attack 1 names (ePrint 2010/220), because plain DH-PSI shows each party the other's set size and a dishonest Bob can inflate it."
+    "note": "A private set intersection protocol built to hide the size of a set: the protocol that Attack 1 names (ePrint 2010/220) for the set-size leak of plain DH-PSI, where each party sees how many elements the other holds."
   },
   {
     "label": "Contact-discovery enumeration attack",
@@ -52,7 +52,7 @@
     "doi": "10.14722/ndss.2021.23159",
     "catalogId": "EP2020-1119",
     "checkedUtc": "2026-12-23",
-    "note": "Queries 10% of US mobile numbers on WhatsApp and all of them on Signal through contact discovery, and reverses hashed phone numbers: the enumeration of a small number space that Attack 2 and the Challenge carry out, with proposed limits on such crawling."
+    "note": "Queries 10% of US mobile numbers on WhatsApp and all of them on Signal through contact discovery, reverses hashed phone numbers, and proposes ways to limit such crawling: the enumeration of a small number space that Attack 2 and the Challenge carry out."
   },
   {
     "label": "Small-subgroup and invalid-curve attacks on Diffie-Hellman protocols",

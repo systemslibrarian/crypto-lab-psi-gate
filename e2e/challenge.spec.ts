@@ -84,7 +84,9 @@ test.describe('Python Challenge in this lab', () => {
   test('the Challenge is the last tab: keys reach it, it sets #challenge, and a program survives a change of tab', async ({ page }) => {
     await page.goto('.');
     const challengeTab = page.locator('#tab-challenge');
-    await expect(page.locator('[role="tab"]').last()).toHaveText('Challenge');
+    // The strip numbers each tab in an aria-hidden span, so the tab reads "07 Challenge" and is named "Challenge".
+    await expect(page.locator('[role="tab"]').last()).toHaveText('07 Challenge');
+    await expect(page.locator('[role="tab"]').last()).toHaveAccessibleName('Challenge');
     await expect(challengeTab).toHaveAttribute('aria-controls', 'panel-challenge');
     await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');
     await expect(page.locator('#panel-challenge')).toBeHidden();

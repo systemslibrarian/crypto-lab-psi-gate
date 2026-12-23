@@ -92,11 +92,20 @@ function openChallengeFromHash(): void {
   window.requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
 }
 
+/** A click on a tab brings its panel's top to just under the sticky top bar ([role="tabpanel"] scroll-margin-top). */
+function scrollPanelIntoView(tab: HTMLButtonElement): void {
+  const controls = tab.getAttribute('aria-controls');
+  if (controls) document.getElementById(controls)?.scrollIntoView({ block: 'start' });
+}
+
 function initTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
 
   tabs.forEach((btn, i) => {
-    btn.addEventListener('click', () => chooseTab(btn));
+    btn.addEventListener('click', () => {
+      chooseTab(btn);
+      scrollPanelIntoView(btn);
+    });
     btn.addEventListener('keydown', (e: KeyboardEvent) => {
       let next = -1;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
@@ -1646,14 +1655,14 @@ appEl.innerHTML = `
   <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
 </aside>
 
-<div role="tablist" aria-label="Demo exhibits">
-  <button type="button" id="tab-1" role="tab" aria-selected="true"  aria-controls="exhibit-1" tabindex="0"  class="tab-btn active">1. Contact Discovery</button>
-  <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="exhibit-2" tabindex="-1" class="tab-btn">2. Protocol Walkthrough</button>
-  <button type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="exhibit-3" tabindex="-1" class="tab-btn">3. Live Simulator</button>
-  <button type="button" id="tab-4" role="tab" aria-selected="false" aria-controls="exhibit-4" tabindex="-1" class="tab-btn">4. Attacks</button>
-  <button type="button" id="tab-5" role="tab" aria-selected="false" aria-controls="exhibit-5" tabindex="-1" class="tab-btn">5. Real-World</button>
-  <button type="button" id="tab-6" role="tab" aria-selected="false" aria-controls="exhibit-6" tabindex="-1" class="tab-btn">6. Cryptographer's Lab</button>
-  <button type="button" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" tabindex="-1" class="tab-btn">Challenge</button>
+<div role="tablist" aria-label="Demo exhibits" class="exhibit-strip">
+  <button type="button" id="tab-1" role="tab" aria-selected="true"  aria-controls="exhibit-1" tabindex="0"  class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">01</span> Contact Discovery</button>
+  <button type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="exhibit-2" tabindex="-1" class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">02</span> Protocol Walkthrough</button>
+  <button type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="exhibit-3" tabindex="-1" class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">03</span> Live Simulator</button>
+  <button type="button" id="tab-4" role="tab" aria-selected="false" aria-controls="exhibit-4" tabindex="-1" class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">04</span> Attacks</button>
+  <button type="button" id="tab-5" role="tab" aria-selected="false" aria-controls="exhibit-5" tabindex="-1" class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">05</span> Real-World</button>
+  <button type="button" id="tab-6" role="tab" aria-selected="false" aria-controls="exhibit-6" tabindex="-1" class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">06</span> Cryptographer's Lab</button>
+  <button type="button" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" tabindex="-1" class="exhibit-strip-item"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</button>
 </div>
 
 <main id="main-content">
@@ -2063,19 +2072,6 @@ crypto-lab-ot-gate           — oblivious transfer (used in OPRF-PSI)</pre>
   <div id="challenge"></div>
 </section>
 </main>
-
-<footer>
-  <p>DH-PSI (Meadows 1986, Huberman-Franklin-Hogg 1999) · ristretto255 via @noble/curves</p>
-  <p style="margin-top:0.25rem">Related demos:
-    <a href="https://systemslibrarian.github.io/crypto-lab-opaque-gate/">crypto-lab-opaque-gate</a>,
-    <a href="https://systemslibrarian.github.io/crypto-lab-ot-gate/">crypto-lab-ot-gate</a>,
-    <a href="https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/">crypto-lab-oblivious-shelf</a>,
-    <a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">crypto-lab-paillier-gate</a>,
-    <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">crypto-lab-silent-tally</a></p>
-  <p style="margin-top:0.25rem;font-style:italic;color:var(--text-muted)">
-    "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God." — 1 Cor 10:31
-  </p>
-</footer>
 `;
 
 // Initialize all exhibits

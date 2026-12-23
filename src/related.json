@@ -1,0 +1,7 @@
+[
+  { "id": "opaque-gate", "title": "OPAQUE Gate" },
+  { "id": "ot-gate", "title": "OT Gate" },
+  { "id": "oblivious-shelf", "title": "Oblivious Shelf" },
+  { "id": "paillier-gate", "title": "Paillier Gate" },
+  { "id": "silent-tally", "title": "Silent Tally" }
+]

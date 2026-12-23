@@ -127,13 +127,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-opaque-gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) — OPAQUE aPAKE built on an OPRF, the same primitive that hardens production PSI.
-- [crypto-lab-ot-gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) — oblivious transfer, the foundation of modern high-performance OPRF-based PSI.
-- [crypto-lab-oblivious-shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) — private information retrieval, a neighboring "query without revealing" primitive.
-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — Paillier additive homomorphic encryption, used in some PSI and private-aggregation variants.
-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — private aggregation over secret-shared inputs, another two-party privacy computation.
-
 ## The DH-PSI Protocol
 
 ```
@@ -313,11 +306,29 @@ Only a successful non-PR run can configure and deploy GitHub Pages.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original DH-PSI matchmaking protocol.** C. Meadows. A More Efficient Cryptographic Matchmaking Protocol for Use in the Absence of a Continuously Available Third Party. IEEE Symposium on Security and Privacy, IEEE, 1986. [doi:10.1109/SP.1986.10022](https://doi.org/10.1109/SP.1986.10022). Lets two users find out whether they hold matching credentials without revealing them unless they match, with a trusted party needed only at sign-up; the lab dates its three-round DH-PSI protocol to this paper.
 - **ristretto255 specification.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). The group and encoding reference for the PSI implementation.
 - **Hash-to-curve specification.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The published hash-to-curve construction and encoding reference.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-2 functions underlying the hash-to-group component. RFC 9380 and RFC 9496 separately specify the group mapping and encoding; a hash-function standard alone is not a complete PSI protocol.
 - **Standardized OPRF comparison.** A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, RFC Editor, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497). The standardized prime-order-group OPRF construction is a follow-on comparison for this lab’s simplified exponentiation OPRF-PSI exhibit. The simplified protocol here is not an RFC 9497 conformance implementation or a complete production PSI service.
+- **Size-hiding PSI.** G. Ateniese, E. De Cristofaro, G. Tsudik. (If) Size Matters: Size-Hiding Private Set Intersection. Public Key Cryptography (PKC 2011), Springer, 2011. [doi:10.1007/978-3-642-19379-8_10](https://doi.org/10.1007/978-3-642-19379-8_10). A private set intersection protocol built to hide the size of a set: the kind of protocol Attack 1 names (ePrint 2010/220), because plain DH-PSI shows each party the other's set size and a dishonest Bob can inflate it.
+- **Contact-discovery enumeration attack.** C. Hagen, C. Weinert, C. Sendner, A. Dmitrienko, T. Schneider. All the Numbers are US: Large-scale Abuse of Contact Discovery in Mobile Messengers. Network and Distributed System Security Symposium (NDSS), Internet Society, 2021. [doi:10.14722/ndss.2021.23159](https://doi.org/10.14722/ndss.2021.23159). Queries 10% of US mobile numbers on WhatsApp and all of them on Signal through contact discovery, and reverses hashed phone numbers: the enumeration of a small number space that Attack 2 and the Challenge carry out, with proposed limits on such crawling.
+- **Small-subgroup and invalid-curve attacks on Diffie-Hellman protocols.** C. Cremers, D. Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. IEEE Computer Security Foundations Symposium (CSF), IEEE, 2019. [doi:10.1109/CSF.2019.00013](https://doi.org/10.1109/CSF.2019.00013). Shows that protocols proven secure in prime-order groups meet small-subgroup and invalid-curve points in real implementations, and models mitigations such as excluding low-order elements: the class of malformed points that Attack 4 feeds to the receive path.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)
+- [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/)
+- [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+
+<!-- END GENERATED RELATED DEMOS -->

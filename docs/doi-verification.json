@@ -79,6 +79,72 @@
       "checkedUtc": "2026-12-22T01:42:54.143199+00:00",
       "catalogRowAtCheck": 43935,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1109/SP.1986.10022",
+      "title": "A More Efficient Cryptographic Matchmaking Protocol for Use in the Absence of a Continuously Available Third Party",
+      "authors": [
+        "C. A. Meadows"
+      ],
+      "year": 1986,
+      "venue": "IEEE Symposium on Security and Privacy",
+      "publisher": "IEEE",
+      "citation": "C. Meadows. A More Efficient Cryptographic Matchmaking Protocol for Use in the Absence of a Continuously Available Third Party. IEEE Symposium on Security and Privacy, IEEE, 1986.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP.1986.10022",
+      "checkedUtc": "2026-12-23T09:22:31Z",
+      "catalogIdentityStatus": "Not in the Master Catalog on 2026-12-23; DOI, title, year and author checked against OpenAlex only."
+    },
+    {
+      "doi": "10.1007/978-3-642-19379-8_10",
+      "title": "(If) Size Matters: Size-Hiding Private Set Intersection",
+      "authors": [
+        "G. Ateniese",
+        "E. De Cristofaro",
+        "G. Tsudik"
+      ],
+      "year": 2011,
+      "venue": "Public Key Cryptography – PKC 2011",
+      "publisher": "Springer",
+      "catalogId": "EP2010-0220",
+      "citation": "G. Ateniese, E. De Cristofaro, G. Tsudik. (If) Size Matters: Size-Hiding Private Set Intersection. Public Key Cryptography (PKC 2011), Springer, 2011.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-19379-8_10",
+      "checkedUtc": "2026-12-23T09:22:31Z",
+      "catalogIdentityStatus": "DOI, title and first author match the Master Catalog row on 2026-12-23; the catalog year 2010 is the year of the ePrint version (2010/220), and OpenAlex gives 2011 for the PKC 2011 paper."
+    },
+    {
+      "doi": "10.14722/ndss.2021.23159",
+      "title": "All the Numbers are US: Large-scale Abuse of Contact Discovery in Mobile Messengers",
+      "authors": [
+        "C. Hagen",
+        "C. Weinert",
+        "C. Sendner",
+        "A. Dmitrienko",
+        "T. Schneider"
+      ],
+      "year": 2021,
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "publisher": "Internet Society",
+      "catalogId": "EP2020-1119",
+      "citation": "C. Hagen, C. Weinert, C. Sendner, A. Dmitrienko, T. Schneider. All the Numbers are US: Large-scale Abuse of Contact Discovery in Mobile Messengers. Network and Distributed System Security Symposium (NDSS), Internet Society, 2021.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2021.23159",
+      "checkedUtc": "2026-12-23T09:22:31Z",
+      "catalogIdentityStatus": "DOI, title and first author match the Master Catalog row on 2026-12-23; the catalog year 2020 is the year of the ePrint version (2020/1119), and OpenAlex gives 2021 for the NDSS 2021 paper."
+    },
+    {
+      "doi": "10.1109/CSF.2019.00013",
+      "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
+      "authors": [
+        "C. Cremers",
+        "D. Jackson"
+      ],
+      "year": 2019,
+      "venue": "IEEE Computer Security Foundations Symposium (CSF)",
+      "publisher": "IEEE",
+      "catalogId": "CL279",
+      "citation": "C. Cremers, D. Jackson. Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman. IEEE Computer Security Foundations Symposium (CSF), IEEE, 2019.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/CSF.2019.00013",
+      "checkedUtc": "2026-12-23T09:22:31Z",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row on 2026-12-23. The catalog row lists the ePrint version (2019/526) without a DOI; this is the DOI of the published CSF 2019 paper, checked against OpenAlex."
     }
   ],
   "catalogSelection": {

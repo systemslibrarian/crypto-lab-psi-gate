@@ -75,6 +75,10 @@ broken rule ends the game, even when your program catches the error.
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 Predictions: with the whole range of 50 numbers in your set, every game is won. In the large range,
 50 points test only 10% of the 500 numbers, so you find 0.6 of Bob's 6 numbers in one game on
 average, and all 6 in about 1 game of 1.3 million.
@@ -85,6 +89,7 @@ average, and all 6 in about 1 game of 1.3 million.
 - `solutions/`: one worked answer for each exercise. Try it yourself first.
 - `oracle.py`: Bob, the limits and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: ristretto255 written from RFC 9496 and RFC 9380, and small helper functions. You do not
   need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with

@@ -276,7 +276,7 @@ of Contact Discovery in Mobile Messengers", NDSS 2021,
 ## Build & Verify
 
 ```
-npm test                         # the Python kit (13 tests), then Vitest (64 tests: group ops, DH-PSI,
+npm test                         # the Python kit (20 tests), then Vitest (64 tests: group ops, DH-PSI,
                                  # OPRF-PSI, attacks, test vectors, the Challenge game, the security policy)
 npm run test:unit                # Vitest only
 npm run test:python              # the Python kit only

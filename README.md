@@ -21,8 +21,8 @@ budget.
 ## When to Use It
 
 - Understanding the cryptographic primitive behind Apple password monitoring and
-  Google's Private Join and Compute — and the pure-cryptography alternative to how
-  Signal solves contact discovery (Signal uses SGX enclaves plus ORAM, not PSI)
+  Google's Private Join and Compute — and the pure-cryptography alternative to the
+  contact-discovery design that Signal published (SGX enclaves plus ORAM, not PSI)
 - Teaching how two parties can compute a joint function without revealing inputs
   (the essence of secure two-party computation)
 - Learning why the Decisional Diffie-Hellman (DDH) assumption matters for PSI
@@ -154,8 +154,10 @@ itself and reports what the protocol did with it.
 **Why it works:** A shared element gets both α and β applied to it, and scalar
 multiplication is commutative — `β·(α·H(x)) = α·(β·H(x)) = αβ·H(x)` — so Alice's
 `Y_i` and Bob's `W_j` for that element are the *same curve point, byte-for-byte*.
-That collision is the intersection. Non-matched elements never receive both
-scalars, so they stay random and never collide. Exhibit 2 lets you watch the two
+That collision is the intersection. Every element ends up with both scalars,
+matched or not. Two different elements hash to different points (except with
+negligible probability), and multiplying by the same αβ keeps different points
+different, so they do not match. Exhibit 2 lets you watch the two
 blinding orders converge onto that identical point; the DDH assumption is what
 makes every non-colliding point unlinkable to its plaintext.
 

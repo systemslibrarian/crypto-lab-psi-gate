@@ -343,8 +343,9 @@ function initExhibit2(): void {
         </p>
       </div>
       <div class="status info" style="margin-top:1rem">
-        Under the hood: group is ristretto255 (prime-order, and "DDH-hard" — the
-        locked boxes are provably unlinkable). Hash-to-curve follows RFC 9380.
+        Under the hood: group is ristretto255 (prime-order). The locked boxes are
+        unlinkable as long as the Decisional Diffie-Hellman (DDH) problem is hard
+        in this group. Hash-to-curve follows RFC 9380.
         You don't need those names to follow along; they're the honest details
         for anyone who wants them.
       </div>`,
@@ -1881,7 +1882,7 @@ appEl.innerHTML = `
     <p>
       Your address book never reaches the server. The server's user database never
       reaches you. Only the intersection — prayer partners who are also on the app —
-      becomes known. Signal solves the same discovery problem with attested enclaves;
+      becomes known. Signal's published design for the same problem uses attested enclaves;
       this is the pure-cryptography route to it, adapted for prayer.
     </p>
   </div>

@@ -194,6 +194,11 @@ test('exhibit 1 reports the true intersection of the two lists it printed', asyn
 test('exhibit 2 converges only the shared element, and only after both locks', async ({ page }) => {
   await page.locator('#tab-2').click();
 
+  // The primer: unlinkability rests on the DDH assumption, so it is not "provable" outright.
+  const primer = page.locator('#e2-panel');
+  await expect(primer).toContainText('unlinkable as long as the Decisional Diffie-Hellman (DDH) problem is hard');
+  await expect(primer).not.toContainText('provably unlinkable');
+
   // Step 1 names the two sets; everything below is derived from them.
   await e2Step(page, 1);
   const setup = await e2Chips(page);
@@ -701,6 +706,12 @@ test('exhibit 5 gate tests all pass', async ({ page }) => {
     expect(label!.startsWith('✓')).toBe(true);
   }
   await expect(page.locator('#e5-selftest .status.error')).toHaveCount(0);
+
+  // The exhibit describes Signal's published design, and says it is not a claim
+  // about the current service. No other sentence may state it as current fact.
+  const exhibit = page.locator('#exhibit-5');
+  await expect(exhibit).toContainText("Signal's published design for the same problem uses attested enclaves");
+  await expect(exhibit).not.toContainText('Signal solves');
 });
 
 // --- Exhibit 6: cryptographer's lab ---------------------------------------

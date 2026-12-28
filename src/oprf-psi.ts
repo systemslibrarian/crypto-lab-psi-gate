@@ -6,8 +6,8 @@
  * that protocol's machinery for malicious security. It is not an
  * implementation of the full JL10 protocol.
  *
- * NOT what Signal deploys: Signal's contact discovery (CDS/CDSI) runs on Intel SGX
- * enclaves with an ORAM lookup, and Signal's own writeup lists private set
+ * NOT Signal's published design: Signal documented contact discovery (CDS/CDSI) on
+ * Intel SGX enclaves with an ORAM lookup, and its own writeup lists private set
  * intersection among the approaches that did not work for them. OPRF-PSI is the
  * academic alternative to the same problem, which is why it is worth building here.
  *

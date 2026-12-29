@@ -101,7 +101,7 @@ help only when the range of possible numbers is much larger than the limits.
 
 On the page, your Python runs inside the browser. Before this Challenge, the page's security policy
 (the rules for what the browser may run there) was stricter: it ran only the page's own script files
-and two small scripts that it listed in advance. Now it also runs any script written inside the page,
-WebAssembly, and scripts that the page makes while it runs, so that your Python can run there. It
-still forbids requests to any other site, and it still forbids eval (running a text as JavaScript
+and two small scripts that it listed in advance. Now it also runs WebAssembly and scripts that the page
+makes while it runs, so that your Python can run there. A script written inside the page still runs
+only if the policy lists it. It still forbids requests to any other site, and it still forbids eval (running a text as JavaScript
 code).

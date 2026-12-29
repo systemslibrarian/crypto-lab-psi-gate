@@ -18,12 +18,13 @@
     <meta name="twitter:card" content="summary" />
     <!--
       Content Security Policy. Before the Python Challenge, script-src pinned
-      the two inline scripts by their SHA-256 hashes. The Challenge runs the
-      student's Python (Pyodide, WebAssembly) inside the page, so script-src now
-      allows 'unsafe-inline' (a hash in the list would switch it off, so the
-      hashes are gone), 'wasm-unsafe-eval' for WebAssembly and blob: for the
-      worker scripts that the page creates itself. No other host and no
-      'unsafe-eval' are allowed. connect-src 'self' keeps every request on this
+      the two inline scripts by their SHA-256 hashes, and it still does. The
+      Challenge runs the student's Python (Pyodide, WebAssembly) inside the
+      page, so script-src also names the one inline script of the Python
+      runner's frame by its hash, and allows 'wasm-unsafe-eval' for WebAssembly
+      and blob: for the worker scripts that the page creates itself. No other
+      host, no 'unsafe-inline' for scripts and no 'unsafe-eval' are allowed.
+      connect-src 'self' keeps every request on this
       site: the cryptography runs in-page, and the Python runtime is loaded from
       this site on the first run of the Challenge. frame-ancestors is not in this
       list: browsers ignore it in a meta element, and protection against framing
@@ -31,7 +32,7 @@
     -->
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:;
+               script-src 'self' 'sha256-XLmeeJzo45Xvb5i3oGs+Pyy4Sze4PDTN2hU7ic6lUzE=' 'sha256-NNSdaNrR9KYgYNe5CGDwaDoAgkW3zchrLdS1TU9LEVs=' 'sha256-Datxi5NAqam+vPFBbe3+koLfadq4qTAOnrroCDe1ANk=' 'wasm-unsafe-eval' blob:;
                style-src 'self' 'unsafe-inline';
                img-src 'self' data:;
                font-src 'self';

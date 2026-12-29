@@ -111,7 +111,7 @@ const QUICK_REFERENCE =
 
 /** The page's security policy changed for this Challenge. The students are told here, under the editor. */
 export const POLICY_NOTE =
-  "Before this Challenge, this page's security policy (the rules for what the browser may run here) was stricter: it ran only the page's own script files and two small scripts that it listed in advance. Now it also runs any script written inside the page, WebAssembly, and scripts that the page makes while it runs, so that your Python can run here. It still forbids requests to any other site, and it still forbids eval (running a text as JavaScript code).";
+  "Before this Challenge, this page's security policy (the rules for what the browser may run here) was stricter: it ran only the page's own script files and two small scripts that it listed in advance. Now it also runs WebAssembly and scripts that the page makes while it runs, so that your Python can run here. A script written inside the page still runs only if the policy lists it. It still forbids requests to any other site, and it still forbids eval (running a text as JavaScript code).";
 
 export function mountPsiGateChallenge(panel: HTMLElement): StudentWorkspace {
   panel.classList.add('student-workspace');

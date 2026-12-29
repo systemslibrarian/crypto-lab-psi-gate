@@ -211,10 +211,11 @@ For reviewers and implementers who need byte-level rigor:
 - **Vitest + GitHub Actions** — golden test vectors, randomized property tests, CI on supported Node 22 and 24 releases
 - **Web Worker offload** — `src/psi-worker.ts` keeps the UI responsive during 1k+ PSI runs and DDH sampling
 - **Content Security Policy** — no remote sources, `connect-src 'self'`, `worker-src 'self' blob:`.
-  Before the Python Challenge, `script-src` pinned the two inline scripts by their SHA-256 hashes.
-  The Challenge runs Python (Pyodide, WebAssembly) inside the page, so `script-src` is now
-  `'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:`. It still allows no other host and no
-  `'unsafe-eval'`; `tests/csp.test.ts` pins the whole policy. The policy has no `frame-ancestors`:
+  `script-src` pins the page's two inline scripts by their SHA-256 hashes. The Challenge runs
+  Python (Pyodide, WebAssembly) inside the page, so `script-src` also names the one inline script
+  of the Python runner's frame by its hash, and allows `'wasm-unsafe-eval'` and `blob:`. It allows
+  no other host, no `'unsafe-inline'` for scripts and no `'unsafe-eval'`; `tests/csp.test.ts` pins
+  the whole policy and recomputes the hashes. The policy has no `frame-ancestors`:
   browsers ignore that directive in a `<meta>` element, and protection against framing would need
   an HTTP header, which GitHub Pages cannot send.
 - **No backends, no server** — GitHub Pages static deployment
@@ -266,9 +267,9 @@ Exhibit 4's dictionary attack: the student writes it and measures how often it w
   a text in UTF-16 code units and encodes it as the browser's `TextEncoder` does.
 - **The security policy.** Before this Challenge, the page's security policy (the rules for what the
   browser may run there) was stricter: it ran only the page's own script files and two small scripts
-  that it listed in advance. Now it also runs any script written inside the page, WebAssembly, and
-  scripts that the page makes while it runs, so that the student's Python can run there. It still
-  forbids requests to any other site, and it still forbids eval (running a text as JavaScript code).
+  that it listed in advance. Now it also runs WebAssembly and scripts that the page makes
+  while it runs, so that the student's Python can run there. A script written inside the page still
+  runs only if the policy lists it. It still forbids requests to any other site, and it still forbids eval (running a text as JavaScript code).
   The page says the same under the editor.
 
 Background on enumeration in deployed contact discovery: "All the Numbers are US: Large-scale Abuse

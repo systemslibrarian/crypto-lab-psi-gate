@@ -77,7 +77,8 @@ test.describe('Python Challenge in this lab', () => {
     await expect(reference).not.toContainText('byte format on the card');
     const note = page.locator('#student-runtime-help + #student-policy-note');
     await expect(note).toContainText("Before this Challenge, this page's security policy (the rules for what the browser may run here) was stricter");
-    await expect(note).toContainText('Now it also runs any script written inside the page, WebAssembly, and scripts that the page makes while it runs');
+    await expect(note).toContainText('Now it also runs WebAssembly and scripts that the page makes while it runs');
+    await expect(note).toContainText('A script written inside the page still runs only if the policy lists it.');
     await expect(note).toContainText('It still forbids requests to any other site, and it still forbids eval');
   });
 
@@ -192,7 +193,7 @@ test.describe('Python Challenge', () => {
     }, LAB.reading)).toEqual({ count: 1, footer: true, reading: true });
     // The reading list keeps every entry that it had. Later additions are welcome.
     expect(await page.locator(`${LAB.reading} li`).count()).toBeGreaterThanOrEqual(LAB.readingItems);
-    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.28.1');
     await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
     expect(
       await page.locator('[data-challenge-part]').evaluateAll((nodes) =>

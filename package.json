@@ -29,7 +29,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b34e766076c3bcfa14baa18bb69bde9161f7dd6c",
-    "typescript": "^5.8.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
